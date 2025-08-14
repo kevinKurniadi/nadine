@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Nadine Ayra R.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdf6f0;
+      color: #333;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      animation: fadeInUp 1.5s forwards;
+    }
+    p.intro {
+      font-size: 1.2em;
+      max-width: 600px;
+      animation: fadeInUp 2s forwards;
+      animation-delay: 1s;
+    }
+    .scroll-down {
+      margin-top: 40px;
+      font-size: 1em;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: 0.3s;
+    }
+    .scroll-down:hover { opacity: 1; }
+
+    .quote-box {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.8);
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 1em;
+      font-style: italic;
+      color: #555;
+      z-index: 3;
+      max-width: 90vw;
+    }
+
+    section.gallery {
+      padding: 60px 20px;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .gallery-container img {
+      width: 250px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .gallery-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .gallery-container img:active {
+      animation: clickBounce 0.3s ease forwards;
+    }
+
+    section.letter {
+      padding: 60px 20px;
+      text-align: center;
+      background: #fff9f4;
+      z-index: 2;
+      position: relative;
+    }
+
+    .envelope {
+      width: 180px;
+      height: 120px;
+      background: #ff9aa2;
+      margin: 0 auto 20px;
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: transform 0.4s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+      user-select: none;
+    }
+
+    .envelope:before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 90px solid transparent;
+      border-right: 90px solid transparent;
+      border-bottom: 60px solid #ff9aa2;
+      transition: border-bottom-color 0.4s ease;
+    }
+
+    .envelope.open {
+      transform: translateY(-10px) rotateX(20deg);
+    }
+
+    .envelope.open:before {
+      border-bottom-color: #ff6b81;
+    }
+
+    .letter-content {
+      display: none;
+      margin-top: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 1.1em;
+      line-height: 1.8em;
+      white-space: pre-line;
+      animation: fadeIn 1s ease forwards;
+      user-select: text;
+      color: #4a3c31;
+      font-family: 'Playfair Display', serif;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes clickBounce {
+      0% { transform: scale(1.1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1.1); }
+    }
+
+    /* Canvas full screen */
+    #canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<audio autoplay loop>
+  <source src="c:\Users\kevin\OneDrive\gatau deh\cinnamon.mpeg" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
+
+<div class="quote-box" id="quoteBox"></div>
+
+<header>
+  <h1>Hi Nadine Ayra R.</h1>
+  <p class="intro">This page is a quiet little space on the internet... just for you.</p>
+  <div class="scroll-down" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'});">⬇ Scroll Down</div>
+</header>
+
+<section class="gallery" id="gallery">
+  <h2>Some Moments</h2>
+  <div class="gallery-container">
+    <img src="cantikku.jpeg" alt="Nadine Photo 1" />
+    <img src="mylove.jpeg" alt="Nadine Photo 2" />
+    <img src="wanitaku.jpeg" alt="Nadine Photo 3" />
+  </div>
+</section>
+<h2><p style="text-align:center;">To You, From Me</p></h2></br>
+<section class="letter">
+  
+  <div class="envelope" onclick="openEnvelope(this)" title="Click to open the letter"></div>
+  <div class="letter-content" id="letter">
+Dear Nadine,
+
+Mungkin aku bukan orang paling romantis, tapi rasa ini nyata. Kamu itu bukan sekadar spesial — kamu itu rumah, tempat nyaman, dan bagian terbaik dari semua hariku.
+
+Setiap senyummu ngasih energi, setiap matamu tenangin kepalaku. Dan cara kamu jadi diri kamu sendiri? Itu yang bikin aku nggak bisa berhenti jatuh cinta lagi dan lagi.
+
+Kamu, Nadine Ayra R., adalah seseorang yang lebih dari pantas dicintai—dan aku bangga bisa jadi orang yang ngelakuin itu setiap hari.
+
+- Kevin
+  </div>
+</section>
+
+<script>
+  // Envelope open function
+  function openEnvelope(el) {
+    el.classList.add('open');
+    document.getElementById('letter').style.display = 'block';
+    el.style.pointerEvents = 'none'; // disable multiple clicks
+  }
+
+  // Canvas flower petal animation
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  class Particle {
+    constructor(x, y, size, speed, img, opacity, isImage) {
+      this.x = x;
+      this.y = y;
+      this.size = size;
+      this.speed = speed;
+      this.img = img;
+      this.opacity = opacity;
+      this.isImage = isImage;
+      this.angle = Math.random() * 2 * Math.PI;
+      this.angularSpeed = 0.01 + Math.random() * 0.02;
+      this.dx = 0;
+      this.dy = speed;
+    }
+    update() {
+      this.y += this.speed;
+      this.x += Math.sin(this.angle) * 0.5;
+      this.angle += this.angularSpeed;
+      if (this.y > height + this.size) {
+        this.y = -this.size;
+        this.x = Math.random() * width;
+      }
+    }
+    draw(ctx) {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      if (this.isImage && this.img.complete) {
+        ctx.drawImage(this.img, -this.size/2, -this.size/2, this.size, this.size);
+      } else {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,182,193,${this.opacity})`;
+        ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  const flowerImg = new Image();
+  flowerImg.src = 'flower.png'; 
+
+  let particles = [];
+
+  function initParticles() {
+    particles = [];
+    for (let i = 0; i < 25; i++) {
+      particles.push(new Particle(
+        Math.random() * width,
+        Math.random() * height,
+        15 + Math.random() * 15,
+        1 + Math.random() * 1,
+        flowerImg,
+        0.8,
+        true
+      ));
+    }
+    for (let i = 0; i < 40; i++) {
+      particles.push(new Particle(
+        Math.random() * width,
+        Math.random() * height,
+        5 + Math.random() * 7,
+        0.3 + Math.random() * 0.7,
+        null,
+        0.4 + Math.random() * 0.4,
+        false
+      ));
+    }
+  }
+  initParticles();
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => {
+      p.update();
+      p.draw(ctx);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  
+  const quotes = [
+    "Cinta itu bukan tentang siapa yang pertama datang, tapi siapa yang nggak pernah pergi.",
+    "Aku nggak perlu bintang di langit, karena kamu sudah jadi cahayaku.",
+    "Kamu itu alasan aku percaya bahwa cinta sejati itu ada.",
+    "Setiap detik bersamamu adalah momen yang nggak bisa aku tukar dengan apa pun.",
+    "Di antara berjuta kata, aku pilih untuk selalu mencintaimu."
+  ];
+
+  function showRandomQuote() {
+    const quoteBox = document.getElementById('quoteBox');
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    quoteBox.textContent = quotes[randomIndex];
+  }
+  showRandomQuote();
+
+  
+  const images = document.querySelectorAll('.gallery-container img');
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      img.style.animation = 'none'; 
+      img.offsetHeight;
+      img.style.animation = 'clickBounce 0.3s ease forwards';
+    });
+  });
+</script>
+
+</body>
+</html>
